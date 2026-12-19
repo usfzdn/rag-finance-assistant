@@ -21,8 +21,10 @@ def search(question, k=5):
     return hits
 
 if __name__ == "__main__":
-    question = input("Question: ")
-    for hit in search(question):
-        print("----")
-        print(hit["doc"], hit["lang"], "page", hit["page"], "| distance", round(hit["distance"], 3))
-        print(hit["text"])
+    while True:
+        question = input("\nQuestion (Enter to quit): ").strip()
+        if not question:
+            break
+        for rank, hit in enumerate(search(question), start = 1):
+            print(f"--- {rank} | {hit["doc"]} {hit["lang"]} p.{hit["page"]} | distance {hit["distance"]:.3f}")
+            print(hit["text"])
