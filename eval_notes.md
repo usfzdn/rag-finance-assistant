@@ -42,3 +42,18 @@ So it's not only about the language, the vocabulary matters too. Looks like the 
 - Try a bigger embedding model
 
 Not touching any of it for now. First I finish the whole thing, then I measure, then I improve.
+
+
+## First answers with the LLM (gemma3:4b)
+
+Question: "Quel est le taux de créances en souffrance des banques marocaines en 2025 ?" Expected: 8.3% (supervision report, p. 13)
+
+| Test | Answer |
+|---|---|
+| Without the documents | 12-14%, made up |
+| With the documents | 10%, cites financial stability p. 44 |
+| Same question pasted 3 times by accident | 8.8%, cites supervision p. 112 |
+
+The 10% is real, but it's only for loans to households. The 8.8% is for the whole banking groups, with their subsidiaries. So a good source doesn't mean a good answer. And 8.3% was in the passages, the model just picked the wrong number.
+
+The LCR question was correct, and it said "I don't know" for the World Cup.
