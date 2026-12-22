@@ -13,14 +13,14 @@ def tokenize(text):
 with open("data/processed/chunks.jsonl", encoding="utf-8") as file:
     chunks = [json.loads(line) for line in file]
 
-bm25 = BM25Okapi([tokenize(chunk[___]) for chunk in chunks])     # 1
+bm25 = BM25Okapi([tokenize(chunk["text"]) for chunk in chunks])
 
 
 def keyword_search(question, k=5):
     """Return the k chunks with the best word match."""
-    scores = bm25.get_scores(tokenize(___))                      # 2
-    ranked = sorted(range(len(chunks)), key=lambda i: scores[i], reverse=___)   # 3
-    return [chunks[i] for i in ranked[:___]]                     # 4
+    scores = bm25.get_scores(tokenize(question))
+    ranked = sorted(range(len(chunks)), key=lambda i: scores[i], reverse=True)   
+    return [chunks[i] for i in ranked[:k]]
 
 
 if __name__ == "__main__":

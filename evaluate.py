@@ -1,10 +1,10 @@
 import json
 
-from search import search
+from hybrid_search import hybrid_search
 
 def first_hit(question, pages):
     """ Return the rank of the first right page, or None if not found"""
-    for rank, hit in enumerate(search(question, k=5), start = 1):
+    for rank, hit in enumerate(hybrid_search(question, k=5), start = 1):
         if [hit["doc"], hit["lang"], hit["page"]] in pages:
             return rank
     return None

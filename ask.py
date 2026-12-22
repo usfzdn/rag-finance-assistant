@@ -2,6 +2,7 @@
 import ollama
 
 from search import search                                         # 1
+from translate import is_french
 
 MODEL = "gemma3:4b"
 
@@ -20,18 +21,8 @@ Question: {question}
 Answer:"""
 
 
-# Common French words, used to tell which language the question is in
-FRENCH_WORDS = {"l", "la", "le", "les", "des", "du", "de", "est", "une", "au", "aux", "par", "pour",
-                "dans", "quel", "quelle", "quels", "quelles", "quoi", "combien", "comment"}
-
 FRENCH_RULE = "Réponds en français. Si tu ne sais pas, écris : Je ne sais pas."
 ENGLISH_RULE = "Answer in English, even if the passages are in French. If you don't know, write: I don't know."
-
-
-def is_french(question):
-    """Return True if the question contains at least one common French word."""
-    words = question.lower().replace("'", " ").replace("’", " ").split()
-    return any(word in FRENCH_WORDS for word in words)
 
 
 def ask(question):
