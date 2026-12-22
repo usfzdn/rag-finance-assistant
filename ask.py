@@ -4,7 +4,7 @@ import ollama
 from hybrid_search import hybrid_search                                         # 1
 from translate import is_french
 
-MODEL = "gemma3:4b"
+MODEL = "qwen3:8b"
 
 PROMPT = """Answer the question using ONLY the passages below.
 After each fact, cite its source exactly as written in the brackets.
@@ -35,6 +35,7 @@ def ask(question):
     prompt = PROMPT.format(context=context, question=question, language_rule=language_rule)
     response = ollama.chat(
         model=MODEL,
+        think=False,
         messages=[{"role": "user", "content": prompt}],
         options={"temperature": 0, "num_ctx": 8192},
     )
