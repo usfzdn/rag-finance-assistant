@@ -1,7 +1,7 @@
 """ask.py: answer a question using only the retrieved passages."""
 import ollama
 
-from search import search                                         # 1
+from hybrid_search import hybrid_search                                         # 1
 from translate import is_french
 
 MODEL = "gemma3:4b"
@@ -27,7 +27,7 @@ ENGLISH_RULE = "Answer in English, even if the passages are in French. If you do
 
 def ask(question):
     """Return the model's answer and the passages it was given."""
-    hits = search(question)                                          # 2
+    hits = hybrid_search(question)                                          # 2
     context = "\n\n".join(
         f"[{h['doc']}, {h['lang']}, p. {h['page']}]\n{h['text']}" for h in hits   # 3
     )
