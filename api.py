@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from ask import ask
 
@@ -19,6 +19,11 @@ def about():
 
 @app.post("/ask")
 def ask_question(request: Request):
-    answer, hits = ask(request.question)
-
-    return {"answer": answer, "passages": [[h["doc"], h["lang"], h["page"]] for h in hits]}
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="Please send a question.")
+    try:
+        answer, hits = ask(request.question)
+        return {"answer": answer, "passages": [[h["doc"], h["lang"], h["page"]] for h in hits]}
+    except ConnectionError:
+        raise HTTPException(status_code=503, detail="Model unavailable, please try again later.")
+    
