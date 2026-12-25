@@ -6,7 +6,7 @@ It runs entirely on a local machine with open models, with no paid API.
 
 **Evaluation on 50 questions: 80% correct answers (35/44), and 6 out of 6 unanswerable questions correctly refused.**
 
-<!-- demo GIF goes here -->
+![Terminal demo: a question in French about the RIBAT tool, answered with its source page](assets/demo.gif)
 
 ## Problem
 

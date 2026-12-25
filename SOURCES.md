@@ -21,7 +21,7 @@ The PDFs are not included in this repository: download them from the links below
 | File | Title | Language | Publisher | Year | Link |
 |---|---|---|---|---|---|
 | `fr/bam_supervision_2025.pdf` | Rapport annuel sur la supervision bancaire, exercice 2025 | FR | Bank Al-Maghrib | 2026 | https://www.bkam.ma/content/download/847382/9161972/Rapport%20DSB%202025.pdf |
-| `fr/bam_financial_stability_2025.pdf` | Rapport sur la stabilité financière 2025 | FR | Bank Al-Maghrib | 2025 | https://www.bkam.ma/content/download/848253/9167875/RSF%202025.pdf |
+| `fr/bam_financial_stability_2025.pdf` | Rapport sur la stabilité financière 2025 | FR | Bank Al-Maghrib | 2026 | https://www.bkam.ma/content/download/848253/9167875/RSF%202025.pdf |
 
 ## Notes
 
